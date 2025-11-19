@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Report & Dashboard</title>
+    <!-- 1. Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 2. Load Chart.js for interactive charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Set the Inter font, similar to Shadcn UI */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+    </style>
+</head>
+<body class="bg-black text-gray-300">
+
+    <!-- Main Container -->
+    <div class="max-w-7xl mx-auto p-4 md:p-8">
+
+        <!-- Page Header -->
+        <header class="mb-8 pb-4 border-b border-neutral-800">
+            <h1 class="text-4xl font-bold tracking-tight text-gray-100">HR Analytics Report: Q4 2025</h1>
+            <p class="text-lg text-gray-400 mt-2">An interactive overview of our workforce, talent acquisition, and diversity metrics.</p>
+        </header>
+
+        <main>
+            <!-- Data Storytelling: Introduction -->
+            <section class="mb-8 bg-neutral-900 border border-neutral-800 rounded-lg p-6">
+                <h2 class="text-2xl font-semibold text-gray-100 mb-3">Report Introduction</h2>
+                <p class="text-gray-400 leading-relaxed">
+                    This report provides a comprehensive snapshot of the company's human resources as of Q4 2025. The data highlights significant growth in our workforce, successful talent acquisition efforts, and steady progress in our diversity initiatives. This interactive page allows you to explore the key metrics that define our organizational health.
+                </p>
+            </section>
+
+            <!-- Section 1: KPI Cards -->
+            <section class="mb-8">
+                <h2 class="text-2xl font-semibold text-gray-100 mb-4">Executive Summary: Key Metrics</h2>
+                <p class="text-gray-400 mb-6 max-w-3xl">
+                    The quarter concluded with strong growth, bringing our total headcount to 1,245. This was driven by a successful hiring push in June, which also resulted in 18 open positions remaining to be filled. Encouragingly, our turnover rate has seen a slight decrease, indicating improved employee retention.
+                </p>
+                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                    <!-- KPI Card 1: Total Employees -->
+                    <div class="rounded-lg border border-neutral-800 bg-neutral-900 p-6 shadow-sm">
+                        <div class="flex flex-row items-center justify-between space-y-0 pb-2">
+                            <h3 class="text-sm font-medium tracking-tight text-gray-400">Total Employees</h3>
+                            <!-- IconUsers -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-gray-400">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-gray-100">1,245</div>
+                            <p class="text-xs text-gray-500">+12 since last month</p>
+                        </div>
+                    </div>
+                    <!-- KPI Card 2: New Hires -->
+                    <div class="rounded-lg border border-neutral-800 bg-neutral-900 p-6 shadow-sm">
+                        <div class="flex flex-row items-center justify-between space-y-0 pb-2">
+                            <h3 class="text-sm font-medium tracking-tight text-gray-400">New Hires (This Month)</h3>
+                            <!-- IconUserPlus -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-gray-400">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <line x1="19" x2="19" y1="8" y2="14"></line>
+                                <line x1="22" x2="16" y1="11" y2="11"></line>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-gray-100">42</div>
+                            <p class="text-xs text-gray-500">+5 this month</p>
+                        </div>
+                    </div>
+                    <!-- KPI Card 3: Turnover Rate -->
+                    <div class="rounded-lg border border-neutral-800 bg-neutral-900 p-6 shadow-sm">
+                        <div class="flex flex-row items-center justify-between space-y-0 pb-2">
+                            <h3 class="text-sm font-medium tracking-tight text-gray-400">Turnover Rate</h3>
+                            <!-- IconTrendingDown -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-gray-400">
+                                <polyline points="22 17 13.5 8.5 8.5 13.5 2 7"></polyline>
+                                <polyline points="16 17 22 17 22 11"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-gray-100">5.2%</div>
+                            <p class="text-xs text-gray-500">-0.5% since last quarter</p>
+                        </div>
+                    </div>
+                    <!-- KPI Card 4: Open Positions -->
+                    <div class="rounded-lg border border-neutral-800 bg-neutral-900 p-6 shadow-sm">
+                        <div class="flex flex-row items-center justify-between space-y-0 pb-2">
+                            <h3 class="text-sm font-medium tracking-tight text-gray-400">Open Positions</h3>
+                            <!-- IconFileText -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-gray-400">
+                                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" x2="8" y1="13" y2="13"></line>
+                                <line x1="16" x2="8" y1="17" y2="17"></line>
+                                <line x1="10" x2="8" y1="9" y2="9"></line>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-gray-100">18</div>
+                            <p class="text-xs text-gray-500">3 urgent</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Charts (Workforce Composition) -->
+            <section class="mb-8">
+                <h2 class="text-2xl font-semibold text-gray-100 mb-4">In-Depth Analysis: Workforce Composition</h2>
+                <p class="text-gray-400 mb-6 max-w-3xl">
+                    A key driver of our success is our talent distribution and diversity. The charts below break down our workforce by department and gender, showing a healthy concentration in technical roles and steady progress toward our diversity goals.
+                </p>
+                <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+                    
+                    <!-- Chart 1: Headcount by Department (Bar Chart) - Takes 2/3 width -->
+                    <div class="rounded-lg border border-neutral-800 bg-neutral-900 p-6 shadow-sm lg:col-span-2">
+                        <h3 class="text-lg font-semibold text-gray-100 mb-2">Headcount by Department</h3>
+                        <p class="text-sm text-gray-400 mb-4">
+                            Engineering remains the largest department, housing 36% of our workforce. Sales and Marketing follow, reflecting our strong focus on growth and market expansion.
+                        </p>
+                        <div class="h-[350px] w-full relative">
+                            <canvas id="headcountChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 2: Gender Diversity (Pie Chart) - Takes 1/3 width -->
+                    <div class="rounded-lg border border-neutral-800 bg-neutral-900 p-6 shadow-sm">
+                        <h3 class="text-lg font-semibold text-gray-100 mb-2">Gender Diversity</h3>
+                         <p class="text-sm text-gray-400 mb-4">
+                            Our workforce composition shows a positive trend towards a more balanced gender ratio, with women now representing nearly 40% of employees.
+                        </p>
+                        <div class="h-[350px] w-full relative">
+                            <canvas id="diversityChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Talent Acquisition -->
+            <section class="mb-8">
+                <h2 class="text-2xl font-semibold text-gray-100 mb-4">Talent Acquisition & Pipeline</h2>
+                
+                <!-- Chart 3: New Hires Over Time -->
+                <div class="rounded-lg border border-neutral-800 bg-neutral-900 p-6 shadow-sm mb-6">
+                    <h3 class="text-lg font-semibold text-gray-100 mb-2">New Hires - Last 6 Months</h3>
+                    <p class="text-sm text-gray-400 mb-4">
+                        Hiring momentum accelerated significantly in June, with 42 new hires. This successful push was driven by a targeted recruitment campaign for key roles in Engineering and Sales.
+                    </p>
+                    <div class="h-[350px] w-full relative">
+                        <canvas id="hiresOverTimeChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Table: Recent Hires -->
+                <div class="rounded-lg border border-neutral-800 bg-neutral-900 shadow-sm">
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-100">Recent Hires</h3>
+                        <p class="text-sm text-gray-400 mt-2">
+                            A snapshot of the latest talent to join our team in the first half of November 2025.
+                        </p>
+                    </div>
+                    <div class="w-full overflow-auto px-6 pb-6">
+                        <table class="w-full min-w-[600px] text-left">
+                            <!-- Table Header -->
+                            <thead class="border-b border-neutral-700">
+                                <tr>
+                                    <th class="h-12 px-4 align-middle font-medium text-gray-400">Employee ID</th>
+                                    <th class="h-12 px-4 align-middle font-medium text-gray-400">Name</th>
+                                    <th class="h-12 px-4 align-middle font-medium text-gray-400">Position</th>
+                                    <th class="h-12 px-4 align-middle font-medium text-gray-400">Department</th>
+                                    <th class="h-12 px-4 align-middle font-medium text-gray-400">Hire Date</th>
+                                </tr>
+                            </thead>
+                            <!-- Table Body -->
+                            <tbody class="divide-y divide-neutral-800" id="recentHiresTableBody">
+                                <!-- Data will be injected by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Storytelling: Conclusion -->
+            <section class="mt-8 bg-neutral-900 border border-neutral-800 rounded-lg p-6">
+                <h2 class="text-2xl font-semibold text-gray-100 mb-3">Report Conclusion & Outlook</h2>
+                <p class="text-gray-400 leading-relaxed">
+                    The data from Q4 2025 indicates a healthy, growing, and increasingly diverse workforce. The significant spike in hiring demonstrates our ability to attract top talent, while the stable turnover rate suggests our retention strategies are effective. 
+                    <br><br>
+                    Looking ahead to Q1 2026, the focus will be on filling the remaining 18 open positions, with a particular emphasis on senior roles in Product and Engineering. We will also continue to monitor employee engagement and retention metrics to ensure sustainable growth.
+                </p>
+            </section>
+        </main>
+
+        <!-- Page Footer -->
+        <footer class="mt-8 pt-6 border-t border-neutral-800 text-center">
+            <p class="text-sm text-gray-500">&copy; 2025 Your Company Name. All rights reserved. Confidential HR Report.</p>
+        </footer>
+    </div>
+
+    <!-- 3. JavaScript to initialize charts and populate data -->
+    <script>
+        // --- DUMMY DATA (from your React file) ---
+        const departmentData = [
+            { name: 'Engineering', count: 450 },
+            { name: 'Sales', count: 210 },
+            { name: 'Marketing', count: 180 },
+            { name: 'Product', count: 150 },
+            { name: 'HR', count: 65 },
+            { name: 'Finance', count: 90 },
+            { name: 'Support', count: 100 },
+        ];
+        const hiresOverTimeData = [
+            { name: 'Jan', hires: 15 },
+            { name: 'Feb', hires: 20 },
+            { name: 'Mar', hires: 18 },
+            { name: 'Apr', hires: 25 },
+            { name: 'May', hires: 22 },
+            { name: 'Jun', hires: 42 },
+        ];
+        const genderData = [
+            { name: 'Male', value: 710 },
+            { name: 'Female', value: 495 },
+            { name: 'Other/Prefer not to say', value: 40 },
+        ];
+        const GENDER_COLORS = ['#3b82f6', '#ec4899', '#a855f7']; // Blue, Pink, Purple
+        const recentHiresData = [
+            { id: 'REC-001', name: 'Alice Johnson', position: 'Sr. Frontend Developer', department: 'Engineering', date: '2025-11-10' },
+            { id: 'REC-002', name: 'Michael Smith', position: 'Sales Executive', department: 'Sales', date: '2025-11-08' },
+            { id: 'REC-003', name: 'Emily Davis', position: 'Product Marketing Mgr', department: 'Marketing', date: '2025-11-05' },
+            { id: 'REC-004', name: 'David Chen', position: 'Data Analyst', department: 'Product', date: '2025-11-02' },
+            { id: 'REC-005', name: 'Sarah Wilson', position: 'HR Coordinator', department: 'HR', date: '2025-11-01' },
+        ];
+
+        // --- Wait for the DOM to load before running JS ---
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Set Chart.js global defaults for dark mode ---
+            Chart.defaults.color = '#9ca3af'; // Light grey text
+            Chart.defaults.borderColor = '#374151'; // Darker grid lines
+
+            // --- 1. Render Headcount by Department (Bar Chart) ---
+            const headcountCtx = document.getElementById('headcountChart').getContext('2d');
+            new Chart(headcountCtx, {
+                type: 'bar',
+                data: {
+                    labels: departmentData.map(d => d.name),
+                    datasets: [{
+                        label: 'Headcount',
+                        data: departmentData.map(d => d.count),
+                        backgroundColor: '#3b82f6', // Blue
+                        borderRadius: 4,
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#0a0a0a',
+                            titleColor: '#f5f5f5',
+                            bodyColor: '#d4d4d4',
+                            borderColor: '#374151',
+                            borderWidth: 1,
+                            cornerRadius: 4,
+                            displayColors: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#374151', drawBorder: false }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+
+            // --- 2. Render Gender Diversity (Pie Chart) ---
+            const diversityCtx = document.getElementById('diversityChart').getContext('2d');
+            new Chart(diversityCtx, {
+                type: 'pie',
+                data: {
+                    labels: genderData.map(d => d.name),
+                    datasets: [{
+                        data: genderData.map(d => d.value),
+                        backgroundColor: GENDER_COLORS,
+                        borderColor: '#000000', // Black background for separation
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: '#9ca3af' }
+                        },
+                        tooltip: {
+                            backgroundColor: '#0a0a0a',
+                            titleColor: '#f5f5f5',
+                            bodyColor: '#d4d4d4',
+                            borderColor: '#374151',
+                            borderWidth: 1,
+                            cornerRadius: 4,
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.raw || 0;
+                                    const total = context.chart.getDataTotal();
+                                    const percentage = ((value / total) * 100).toFixed(0);
+                                    return `${label}: ${value} (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // --- 3. Render New Hires Over Time (Bar Chart) ---
+            const hiresOverTimeCtx = document.getElementById('hiresOverTimeChart').getContext('2d');
+            new Chart(hiresOverTimeCtx, {
+                type: 'bar',
+                data: {
+                    labels: hiresOverTimeData.map(d => d.name),
+                    datasets: [{
+                        label: 'New Hires',
+                        data: hiresOverTimeData.map(d => d.hires),
+                        backgroundColor: '#ec4899', // Pink
+                        borderRadius: 4,
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#0a0a0a',
+                            titleColor: '#f5f5f5',
+                            bodyColor: '#d4d4d4',
+                            borderColor: '#374151',
+                            borderWidth: 1,
+                            cornerRadius: 4,
+                            displayColors: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#374151', drawBorder: false }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+
+            // --- 4. Populate Recent Hires Table ---
+            const tableBody = document.getElementById('recentHiresTableBody');
+            let tableHtml = '';
+            for (const hire of recentHiresData) {
+                tableHtml += `
+                    <tr class="hover:bg-neutral-800/50 transition-colors">
+                        <td class="p-4 align-middle text-sm">${hire.id}</td>
+                        <td class="p-4 align-middle font-medium text-gray-100">${hire.name}</td>
+                        <td class="p-4 align-middle text-sm">${hire.position}</td>
+                        <td class="p-4 align-middle text-sm">${hire.department}</td>
+                        <td class="p-4 align-middle text-sm">${hire.date}</td>
+                    </tr>
+                `;
+            }
+            tableBody.innerHTML = tableHtml;
+        });
+
+        // --- Helper function for Chart.js (get total for pie chart) ---
+        Chart.prototype.getDataTotal = function() {
+            let total = 0;
+            for (const dataset of this.data.datasets) {
+                for (const value of dataset.data) {
+                    total += value;
+                }
+            }
+            return total;
+        };
+    </script>
+</body>
+</html>
